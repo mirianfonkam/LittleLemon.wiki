@@ -1,6 +1,6 @@
 # ViewModel Architecture
 * Inspired on Model-View-Intent
-* It has only one public method: `handleViewAction(viewAction: T)`
+* ViewModel has only one public method: `handleViewAction(viewAction: T)`
 * It holds a `uiState`.
 * It receives a `uiAction`/`viewAction` from the Composable (View)
 
@@ -40,7 +40,7 @@
 
 ## UI Testing
 
-### Functional testing 
+### Unit testing UI
 * Given the assumption that all business logic and state changes are fully covered by unit tests, the goal of functional UI test is to ensure that the composable processes the `uiState` correctly and that the UI interaction leads to an invoked intents/viewActions that will be processed by the viewModel. 
 * No need to double test logic. 
 * Stateless composables help us architect focused and fast tests.
