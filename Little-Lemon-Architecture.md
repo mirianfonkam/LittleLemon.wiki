@@ -39,29 +39,12 @@ The viewModel has only one public method: `handleViewAction(viewAction: T)`. It 
 
 ### viewAction
 
+### Composable Effect 
+
 ### Composable Content
 * Stateless Composable to facilitate functional testing.
 * Receives the `viewState` data class.
 * Receives the `viewAction` higher order function/lambda. 
-
-### Composable Effect 
-
-***
-
-# Testing Strategy 
-
-## Unit Testing 
-
-* 100% test coverage of ViewModel, Data layer and Domain layer. 
-
-## UI Testing
-
-### Unit testing UI
-* Given the assumption that all business logic and state changes are fully covered by unit tests, the goal of functional UI test is to ensure that the composable processes the `uiState` correctly and that the UI interaction leads to an invoked intents/viewActions that will be processed by the viewModel. 
-* No need to double test logic. 
-* Stateless composables help us architect focused and fast tests.
-
-### Integration Testing with Maestro UI (In progress)
 
 ## References
 * [How to Implement MVI with Delegates on Android](https://engineering.teknasyon.com/how-to-implement-mvi-with-delegates-on-android-f2aa1a842b73)
