@@ -50,5 +50,6 @@ The viewModel has only one public method: `handleViewAction(viewAction: T)`. It 
 * [How to Implement MVI with Delegates on Android](https://engineering.teknasyon.com/how-to-implement-mvi-with-delegates-on-android-f2aa1a842b73)
     - https://github.com/ilyasipek/easy-mvi
 * [Implementing Jetpack Compose + Orbit MVI](https://dev.to/kaleidot725/implementaing-jetpack-compose-orbit-mvi-3gea)
+* [Guide to app architecture](https://developer.android.com/topic/architecture)
 * [MVI Architecture with Jetpack Compose](https://medium.com/huawei-developers/mvi-architecture-with-jetpack-compose-8a59fff69624)
 * [Philipp Lackner - MVVM vs. MVI - Understand the Difference Once and for All](https://www.youtube.com/watch?v=b2z1jvD4VMQ&t=957s)
