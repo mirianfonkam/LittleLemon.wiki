@@ -1,4 +1,4 @@
-<h1 align="center">🍋 Little Lemon Architecture and Testing 🍋</h1> 
+<h1 align="center">🍋 Little Lemon Architecture 🍋</h1> 
 
 The Little Lemon app is a simple Android food menu application developed in Kotlin and Jetpack Compose. This project serves as a basic demonstration of the **Model-View-Intent** (MVI) presentational design pattern in Jetpack Compose. 
 
