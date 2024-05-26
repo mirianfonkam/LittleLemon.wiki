@@ -7,3 +7,8 @@ This guide highlights this project's naming conventions, file/package structure 
 <p align="center">
   <img src="https://github.com/mirianfonkam/LittleLemon/blob/main/docs/little.gif" height="400" alt="Little Lemon App Demo Gif" />
 </p>
+
+# Wiki Structure
+
+* [Little Lemon Architecture](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Architecture)
+* [Little Lemon Testing Strategy](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Testing-Strategy)
