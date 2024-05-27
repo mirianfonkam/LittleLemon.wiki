@@ -13,14 +13,15 @@ This guide highlights this project's naming conventions, file/package structure 
 MVI enhances readability and testability. In this project the ViewModel has three main MVI components: 
 1. **`UiState`**: Represents dynamic UI information at any given time.
 2. **`VmEvent`**: Events that are emitted from the ViewModel back to the View, also known as **side-effects**. 
-3. **`UiAction`**/`ViewAction` (Intent): Actions/intents triggered by the user.
+3. **`UiAction`**/`ViewAction` (Intent): Actions/intents triggered by the user or view system. 
 
 The "V" in MVI stands for View. In this project, the view is the screen UI component built using Jetpack Compose. The View has a reference to the ViewModel and it updates itself by reacting to changes coming from the viewModel through  `uiState` and `vmEvent`. The user interaction with the composable are passed to the ViewModel as `uiAction`. 
 
 The viewModel has only one public method: `handleViewAction(viewAction: T)`. It has no reference to the view. It receives an `uiAction` from the view and communicates back to the composables through `uiState` and `vmActions.
 
-## uiState
+![MVI Little Lemon UI Layer](https://raw.githubusercontent.com/mirianfonkam/LittleLemon/main/docs/MVI_Little_Lemon_Presentation_Layer_Diagram.svg)
 
+## uiState
 ### Variables to hold state of UI
 * UI data that mutates and must be held across recompositions  
 
