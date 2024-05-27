@@ -68,7 +68,9 @@ if (hasAllRequiredInfo) {
 }
 ```
 ---
-> ℹ️ **Side Note**: The Little Lemon architecture models events coming from the viewModels as `state` which is a pattern that is recommended by Google's opinionated guide to app architecture [ui events documentation](https://developer.android.com/topic/architecture/ui-layer/events). This one-off event pattern is further discussed in the medium article [ViewModel: One-off event antipatterns](https://medium.com/androiddevelopers/viewmodel-one-off-event-antipatterns-16a1da869b95). Although the Little Lemon app follows this pattern, I personally come to favor a different approach. Rather than treating `vmEvents` as state, I now prefer to use `Channel API` as a separate trigger for events. This removes the necessity of having separate `uiActions` such as `HomeUiAction.ClearHomeEvent`, `LoginUiAction.HideLoginStatusMessage` to reset the state after it is handled by the screen. For further insights, I recommend consulting the article [ViewModel: Events as State are an Antipattern](https://proandroiddev.com/viewmodel-events-as-state-are-an-antipattern-35ff4fbc6fb6) and watching the video [Are One-Time Events an Anti-Pattern?](https://www.youtube.com/watch?v=njchj9d_Lf8), both of which advocate for the usage of `Channels` for fire-and-forget events.
+> ℹ️ **Side Note**: The Little Lemon architecture models events coming from the viewModels as `state` which is a pattern that is recommended by Google's opinionated guide to app architecture [ui events documentation](https://developer.android.com/topic/architecture/ui-layer/events). This one-off event pattern is further discussed in the medium article [ViewModel: One-off event antipatterns](https://medium.com/androiddevelopers/viewmodel-one-off-event-antipatterns-16a1da869b95). 
+
+> 💡 Although the Little Lemon app follows this pattern, I personally have come to favor a different approach. Rather than treating `vmEvents` as state, I now prefer to use `Channel API` as a separate trigger for events. This removes the necessity of having separate `uiActions` such as `HomeUiAction.ClearHomeEvent`, `LoginUiAction.HideLoginStatusMessage` to reset the state after it is handled by the screen. For further insights, I recommend consulting the article [ViewModel: Events as State are an Antipattern](https://proandroiddev.com/viewmodel-events-as-state-are-an-antipattern-35ff4fbc6fb6) and watching the video [Are One-Time Events an Anti-Pattern?](https://www.youtube.com/watch?v=njchj9d_Lf8), both of which advocate for the usage of `Channels` for fire-and-forget events.
 
 ## uiAction
 ### Capturing User Interactions and View System Events
@@ -102,7 +104,7 @@ fun handleViewAction(viewAction: HomeUiAction) {
 }
 ```
 ---
-In summary, the ViewModel orchestrates the flow of data and events between the UI and the underlying logic, ensuring a reactive and predictable architecture. The `uiState` holds the current state, `vmEvent` represents one-off events from the viewModel to the view, and `uiAction` represents events that come from the view and are processed by the Viewmodel.
+In summary, the ViewModel orchestrates the flow of data and events between the UI and the underlying logic, ensuring a reactive and predictable architecture. The `uiState` holds the current state, `vmEvent` represents one-off events from the viewModel to the view, and `uiAction` represents events that come from the view and are processed by the ViewModel.
 
 # Composable UI
 
