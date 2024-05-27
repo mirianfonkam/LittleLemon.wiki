@@ -44,10 +44,10 @@ data class LoginUiState(
 ## vmEvents
 ### Sending One-Off Events from VM to View
 
-`vmEvent` represents event that is processed and triggered by ViewModel and handled only once by the view such as navigation events or displaying dialogs. These events are crucial for managing side-effects in a state based architecture.
+`vmEvent` represents event that is processed and triggered by ViewModel and handled only once by the view such as navigation events or displaying dialogs. These events are crucial for managing side-effects in a state-based architecture.
 
 Example:
-In the login feature, a VmEvent could be used to navigate to the home screen once the user fields are validated and the user successfully logs in. 
+In the login feature, a `vmEvent` is used to navigate to the home screen once the user fields are validated and the user successfully logs in. 
 
 ```kotlin
 sealed class LoginVMEvent {
@@ -68,16 +68,41 @@ if (hasAllRequiredInfo) {
 }
 ```
 ---
-> ℹ️ **Side Note**: The Little Lemon architecture models events coming from the viewModels as `state` which is a pattern that is recommended by Google's opinionated guide to app architecture [ui events documentation](https://developer.android.com/topic/architecture/ui-layer/events). This one-off event pattern is further discussed in the medium article [ViewModel: One-off event antipatterns](https://medium.com/androiddevelopers/viewmodel-one-off-event-antipatterns-16a1da869b95). Although the Little Lemon app follows this pattern, I personally come to favor a different approach. Rather than treating `vmEvents` as state, I now prefer to use `Channel API` as a separate trigger for events. This removes the necessity of having separate `uiActions` such as `HomeUiAction.ClearHomeEvent`, `LoginUiAction.HideLoginStatusMessage` to reset the state after it is handled by the screen. For further insights, I recommend consulting the article [ViewModel: Events as State are an Antipattern](https://proandroiddev.com/viewmodel-events-as-state-are-an-antipattern-35ff4fbc6fb6) and watching the video [Are One-Time Events an Anti-Pattern?](https://www.youtube.com/watch?v=njchj9d_Lf8), both of which advocate for the usage of Channels for one-shot events.
+> ℹ️ **Side Note**: The Little Lemon architecture models events coming from the viewModels as `state` which is a pattern that is recommended by Google's opinionated guide to app architecture [ui events documentation](https://developer.android.com/topic/architecture/ui-layer/events). This one-off event pattern is further discussed in the medium article [ViewModel: One-off event antipatterns](https://medium.com/androiddevelopers/viewmodel-one-off-event-antipatterns-16a1da869b95). Although the Little Lemon app follows this pattern, I personally come to favor a different approach. Rather than treating `vmEvents` as state, I now prefer to use `Channel API` as a separate trigger for events. This removes the necessity of having separate `uiActions` such as `HomeUiAction.ClearHomeEvent`, `LoginUiAction.HideLoginStatusMessage` to reset the state after it is handled by the screen. For further insights, I recommend consulting the article [ViewModel: Events as State are an Antipattern](https://proandroiddev.com/viewmodel-events-as-state-are-an-antipattern-35ff4fbc6fb6) and watching the video [Are One-Time Events an Anti-Pattern?](https://www.youtube.com/watch?v=njchj9d_Lf8), both of which advocate for the usage of `Channels` for fire-and-forget events.
 
 ## uiAction
 ### Capturing User Interactions and View System Events
 
-`uiAction` represents user interactions or intents that trigger state changes within the ViewModel. These actions are defined as events that the ViewModel can respond to, ensuring a clear and structured way to handle user inputs.
+`uiAction` represents intents that trigger state changes within the ViewModel. These actions are defined as events that the ViewModel can respond to, ensuring a structured way to handle user inputs and system events. All screen actions are bundled in a single class making it easy to understand the major screen functionality.
 
 Example:
-For the login screen, actions might include input changes and button clicks.
+For the home screen, actions include, for instance, filtering and searching. 
 
+```kotlin 
+sealed class HomeUiAction {
+    data class FilterMenu(val filter: String): HomeUiAction()
+
+    data class SearchMenu(val searchQuery: String): HomeUiAction()
+
+    data object ClickOnProfile : HomeUiAction()
+
+    data object ClearHomeEvent : HomeUiAction()
+}
+```
+The [HomeViewModel](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/home/HomeViewModel.kt) handles these actions in a single method:
+
+```kotlin
+fun handleViewAction(viewAction: HomeUiAction) {
+    when (viewAction) {
+        is HomeUiAction.FilterMenu -> handleFilteringUpdate(filter = viewAction.filter)
+        is HomeUiAction.SearchMenu -> handleSearchUpdate(input = viewAction.searchQuery)
+        is HomeUiAction.ClickOnProfile -> handleProfileClick()
+        is HomeUiAction.ClearHomeEvent -> handleClearHomeEvent()
+    }
+}
+```
+---
+In summary, the ViewModel orchestrates the flow of data and events between the UI and the underlying logic, ensuring a reactive and predictable architecture. The `uiState` holds the current state, `vmEvent` represents one-off events from the viewModel to the view, and `uiAction` represents events that come from the view and are processed by the Viewmodel.
 
 # Composable UI
 
