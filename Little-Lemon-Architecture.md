@@ -17,10 +17,9 @@ The viewModel has only one public method: `handleViewAction(viewAction: T)`. It 
 
 ## `uiState`
 ### A Data Class Model that Holds the State of the UI
-`uiState represents mutable UI data that must be preserved across recompositions. By modeling this information as a data class, we can easily visualize all vital screen information in a grouped manner. For the login screen, the [LoginUiState](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/login/LoginUiState.kt) is the state representation:
+`uiState` represents mutable UI data that must be preserved across recompositions. By modeling this information as a data class, we can easily visualize all vital screen information in a grouped manner. For the login screen, the [LoginUiState](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/login/LoginUiState.kt) is the state representation:
 
 ```kotlin
-
 data class LoginUiState(
     val firstName: String = "", // The first name info displayed and collected from the First Name text box. Default is empty. 
     val lastName: String = "",  // The last name info displayed and collected from the Last Name text box. Default is empty. 
@@ -52,22 +51,23 @@ In the login feature, a VmEvent could be used to navigate to the home screen onc
 
 ```kotlin
 sealed class LoginVMEvent {
-    object NavigateToHome : LoginVMEvent()
+    data object NavigateToHome : LoginVMEvent()
 }
 ```
 
-kotlin
-Copy code
-fun onLoginSuccess() {
-    _uiState.value = _uiState.value.copy(loginEvent = LoginVMEvent.NavigateToHome)
+The `loginEvent` is mapped as field in `uiState` on the login screen as shown [above](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Architecture#uistate). The [LoginViewModel](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/login/LoginViewModel.kt) processes these events and updates the `vmEvents` accordingly:
+
+```kotlin
+// Excerpt of handleRegisterButtonClick()
+if (hasAllRequiredInfo) {
+   _uiState.update {
+        it.copy(
+            loginEvent = LoginVMEvent.NavigateToHome
+        )
+   }          
 }
+```
 
-fun onLoginError(message: String) {
-    _uiState.value = _uiState.value.copy(loginEvent = LoginVMEvent.ShowErrorMessage(message))
-}
-
-
-* One-off events/side effects processed and triggered by ViewModel
 
 ## uiAction
 * User interactions in the UI that result in a change in state
