@@ -1,19 +1,13 @@
-<h1 align="center">🍋 Little Lemon Architecture 🍋</h1> 
-
-The Little Lemon app is a simple Android food menu application developed in Kotlin and Jetpack Compose. This project serves as a basic demonstration of the **Model-View-Intent** (MVI) presentational design pattern in Jetpack Compose. 
-
-This guide highlights this project's naming conventions, file/package structure and testing strategy. 
-
-<p align="center">
-  <img src="https://github.com/mirianfonkam/LittleLemon/blob/main/docs/little.gif" height="400" alt="Little Lemon App Demo Gif" />
-</p>
-
-# ViewModel Architecture
+<h1 align="center">🍋 ViewModel Architecture 🍋</h1> 
 
 MVI enhances readability and testability. In this project the ViewModel (VM) has three main MVI components: 
 1. **`UiState`**: Represents dynamic UI information at any given time.
 2. **`VmEvent`**: Events that are emitted from the ViewModel back to the View, also known as **side-effects**. 
 3. **`UiAction`**/`ViewAction` (Intent): Actions/intents triggered by the user or view system. 
+
+<p align="center">
+  <img src="https://github.com/mirianfonkam/LittleLemon/blob/main/docs/little.gif" height="400" alt="Little Lemon App Demo Gif" />
+</p>
 
 The "V" in MVI stands for View. In this project, the view is the screen UI component built using Jetpack Compose. The View has a reference to the ViewModel and it updates itself by reacting to changes coming from the viewModel through  `uiState` and `vmEvent`. The user interaction with the composable are passed to the ViewModel as `uiAction`. 
 
