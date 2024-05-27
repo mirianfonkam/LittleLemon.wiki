@@ -43,7 +43,30 @@ data class LoginUiState(
 </table>
 
 ## vmEvents
-### Variables to trigger `VMEvents` 
+### Sending One-Off Events from VM to View
+
+`vmEvent` represents event that is processed and triggered by ViewModel and handled only once by the view such as navigation events or displaying dialogs. These events are crucial for managing side-effects in a state based architecture.
+
+Example:
+In the login feature, a VmEvent could be used to navigate to the home screen once the user fields are validated and the user successfully logs in. 
+
+```kotlin
+sealed class LoginVMEvent {
+    object NavigateToHome : LoginVMEvent()
+}
+```
+
+kotlin
+Copy code
+fun onLoginSuccess() {
+    _uiState.value = _uiState.value.copy(loginEvent = LoginVMEvent.NavigateToHome)
+}
+
+fun onLoginError(message: String) {
+    _uiState.value = _uiState.value.copy(loginEvent = LoginVMEvent.ShowErrorMessage(message))
+}
+
+
 * One-off events/side effects processed and triggered by ViewModel
 
 ## uiAction
@@ -71,3 +94,4 @@ data class LoginUiState(
 * [Guide to app architecture](https://developer.android.com/topic/architecture)
 * [MVI Architecture with Jetpack Compose](https://medium.com/huawei-developers/mvi-architecture-with-jetpack-compose-8a59fff69624)
 * [Philipp Lackner - MVVM vs. MVI - Understand the Difference Once and for All](https://www.youtube.com/watch?v=b2z1jvD4VMQ&t=957s)
+* [Cristina Lee - SBA - Journey to a New Architecture](https://www.droidcon.com/2023/10/06/sba-journey-to-a-new-architecture/)
