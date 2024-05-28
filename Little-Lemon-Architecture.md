@@ -1,4 +1,6 @@
-<h1 align="center">🍋 ViewModel Architecture 🍋</h1> 
+<h1 align="center">🍋 UI Architecture 🍋</h1> 
+
+# ViewModel Architecture
 
 MVI enhances readability and testability. In this project the ViewModel (VM) has three main MVI components: 
 1. **`UiState`**: Represents dynamic UI information at any given time.
@@ -108,7 +110,11 @@ In summary, the ViewModel orchestrates the flow of data and events between the U
 
 # Composable UI
 
-## Parent Composable
+The composable UI in this project integrates with the ViewModel to handle events and state while ensuring testability. 
+
+# Parent Composable
+
+The parent composable of the screen, such as the [Profile Screen](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/profile/ProfileScreen.kt), is a stateful composable that has a reference to the viewModel. It collects `viewState`, calls the `viewModel.handleViewAction(it)` passing the `uiAction`, handles the `vmEvent` and encapsulates the child composable with content rendering.    
 
 ### viewState
 
