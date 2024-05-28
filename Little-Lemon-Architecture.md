@@ -93,7 +93,7 @@ sealed class HomeUiAction {
     data object ClearHomeEvent : HomeUiAction()
 }
 ```
-The [HomeViewModel](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/home/HomeViewModel.kt) handles these actions in a single method:
+The [HomeViewModel](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/home/HomeViewModel.kt) handles the logic associated with each action in a single method:
 
 ```kotlin
 fun handleViewAction(viewAction: HomeUiAction) {
@@ -110,22 +110,41 @@ In summary, the ViewModel orchestrates the flow of data and events between the U
 
 # Composable UI
 
-The composable UI in this project integrates with the ViewModel to handle events and state while ensuring testability. 
+The composable UI integrates with the ViewModel to handle events and state while ensuring testability. 
 
 # Parent Composable
 
-The parent composable of the screen, such as the [Profile Screen](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/profile/ProfileScreen.kt), is a stateful composable that has a reference to the viewModel. It collects `viewState`, calls the `viewModel.handleViewAction(it)` passing the `uiAction`, handles the `vmEvent` and encapsulates the child composable with content rendering.    
+The parent composable of the screen, such as the [Profile Screen](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/profile/ProfileScreen.kt), is a stateful composable that has a reference to the viewModel. It collects `viewState`, calls the `viewModel.handleViewAction(it)` passing the `uiAction`, handles the `vmEvent` and encapsulates the child composable with screen content rendering.    
 
-### viewState
+```kotlin 
+@Composable
+fun ProfileScreen(
+    viewModel: ProfileViewModel = koinViewModel(),
+    onLogoutClick: () -> Unit = {},
+    onBackClick: () -> Unit = {},
+) {
+    val viewState: ProfileUiState = viewModel.uiState.collectAsStateWithLifecycle().value
+    val viewAction: (ProfileUiAction) -> Unit = { viewModel.handleViewAction(it) }
 
-### viewAction
+    ProfileScreenContent(viewState, viewAction)
+    ProfileScreenEffect(viewState, onLogoutClick, onBackClick)
+}
+```
+
+### `viewState`
+
+The `viewState` variable holds current UI state from the ViewModel, collected using Compose's state management utilities with lifecycle awareness. This ensures the UI stays updated with the latest data from the ViewModel.
 
 ### Composable Effect 
 
-### Composable Content
-* Stateless Composable to facilitate functional testing.
-* Receives the `viewState` data class.
-* Receives the `viewAction` higher order function/lambda. 
+The composable with the suffix `ScreenEffect` manages the side effects that come from the ViewModel. Using [LaunchedEffect](https://developer.android.com/develop/ui/compose/side-effects), these events are processed in a way that ensures they are handled only once.
+
+### `viewAction`
+
+The `viewAction` is a higher-order function that encapsulates user interactions and passes them to the ViewModel.  
+
+### Content Composable
+The composable with the suffix `Content` is designed to be stateless, receiving both the `viewState` and `viewAction` as parameters. This stateless approach facilitates functional testing and preview rendering. The content composable can be tested independently of the ViewModel, using mocked or stubbed data and actions as detailed in the [Little Lemon Testing Strategy page](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Testing-Strategy). Additionally, this stateless composable can be easily rendered in the Compose preview because it does have a ViewModel reference.
 
 ## References
 * [How to Implement MVI with Delegates on Android](https://engineering.teknasyon.com/how-to-implement-mvi-with-delegates-on-android-f2aa1a842b73)
