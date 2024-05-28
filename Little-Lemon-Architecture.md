@@ -114,7 +114,7 @@ The composable UI integrates with the ViewModel to handle events and state while
 
 # Parent Composable
 
-The parent composable of the screen, such as the [Profile Screen](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/profile/ProfileScreen.kt), is a stateful composable that has a reference to the viewModel. It collects `viewState`, calls the `viewModel.handleViewAction(it)` passing the `uiAction`, handles the `vmEvent` and encapsulates the child composable with screen content rendering.    
+The parent composable of the screen, such as the [Profile Screen](https://github.com/mirianfonkam/LittleLemon/blob/main/app/src/main/java/com/mdevor/littlelemon/presentation/screens/profile/ProfileScreen.kt), is a stateful composable that has a reference to the viewModel. It collects `viewState`, calls the `viewModel.handleViewAction(it)` passing the `uiAction`, handles the `vmEvent` and encapsulates the child composable responsible for screen content rendering.    
 
 ```kotlin 
 @Composable
