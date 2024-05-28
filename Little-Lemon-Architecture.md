@@ -144,7 +144,7 @@ The composable with the suffix `ScreenEffect` manages the side effects that come
 The `viewAction` is a higher-order function that encapsulates user interactions and passes them to the ViewModel.  
 
 ### Content Composable
-The composable with the suffix `Content` is designed to be stateless, receiving both the `viewState` and `viewAction` as parameters. This stateless approach facilitates functional testing and preview rendering. The content composable can be tested independently of the ViewModel, using mocked or stubbed data and actions as detailed in the [Little Lemon Testing Strategy page](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Testing-Strategy). Additionally, this stateless composable can be easily rendered in the Compose preview because it does have a ViewModel reference.
+The composable with the suffix `Content` is designed to be stateless, receiving both the `viewState` and `viewAction` as parameters. This stateless approach facilitates preview rendering and functional testing. This stateless composable can be rendered in the Compose preview because it does have a ViewModel reference. The content composable can be tested independently of the ViewModel, using mocked or stubbed data and actions as detailed in the [Little Lemon Testing Strategy page](https://github.com/mirianfonkam/LittleLemon/wiki/Little-Lemon-Testing-Strategy).
 
 ## References
 * [How to Implement MVI with Delegates on Android](https://engineering.teknasyon.com/how-to-implement-mvi-with-delegates-on-android-f2aa1a842b73)
