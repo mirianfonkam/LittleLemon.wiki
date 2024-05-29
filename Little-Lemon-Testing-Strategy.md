@@ -15,8 +15,9 @@ The goal of the unit tests is reach as close as possible to 100% mark coverage o
 ### Unit testing UI
 Given the assumption that all business logic and state changes are fully covered by unit tests, the goal of functional UI test is to ensure that the composable processes the `uiState` correctly and that the UI interaction leads to an invoked `viewActions` that will be processed by the viewModel. 
 
+#### Sample test of `uiState`
+
 ```kotlin
-// Sample test of UI State
 @Test
 fun whenSearchQueryIsEmpty_thenAssertSearchPlaceholderIsVisible() {
     // GIVEN
@@ -37,9 +38,59 @@ fun whenSearchQueryIsEmpty_thenAssertSearchPlaceholderIsVisible() {
     // THEN
     composeTestRule.onNodeWithText("Search").assertIsDisplayed()
 }
-
 ```
 
+#### Sample test of `uiAction`
+
+```kotlin
+@Test
+fun whenLogoutButtonClicked_thenAssertClickLogoutButtonAction() {
+    // GIVEN
+    composeTestRule.setContent {
+        LittleLemonTheme {
+            ProfileScreenContent(
+                viewState = ProfileUiState(),
+                viewAction = mockViewActionMock
+            )
+        }
+    }
+
+    // WHEN
+    composeTestRule.onNodeWithText("Log out").performClick()
+
+    // THEN
+    verify(exactly = 1) { mockViewActionMock(ProfileUiAction.ClickLogoutButton) }
+}
+```
+
+#### Sample test of `vmEvent` and navigation
+
+
+Navigation between screens and `vmEvent` are tested with the `TestNavHostController`: 
+
+```kotlin
+@Test
+fun givenNavigatedToProfile_whenClickBackButton_thenAssertRouteIsHomeScreen() {
+    // GIVEN
+    setupLittleLemonNavHost(
+        navigationViewState = StartNavigationUiState(
+            startDestination = LittleLemonDestination.HOME
+        )
+    )
+    composeTestRule.onNodeWithContentDescription("Navigate to profile")
+        .performClick()
+
+    // WHEN
+    composeTestRule.onNodeWithContentDescription("Back button").performClick()
+
+    // THEN
+    composeTestRule.waitUntilExactlyOneExists(hasText("Little Lemon"))
+    assertEquals(
+        navController.currentBackStackEntry?.destination?.route,
+        LittleLemonDestination.HOME.route
+    )
+}
+```
 * No need to double test logic. 
 * Stateless composables help us architect focused and fast tests.
 
