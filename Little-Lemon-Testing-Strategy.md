@@ -97,3 +97,7 @@ The stateless content composables help us architect focused and fast screen test
 ### Integration Testing with Maestro UI (In progress)
 
 For screen black-box testing the framework chosen was [Maestro](https://github.com/mobile-dev-inc/maestro). This automation is a work-in-progress and can be referenced in the [uiautomation](https://github.com/mirianfonkam/LittleLemon/tree/main/uiautomation) folder. 
+
+## References
+* [Breens Robert - Unit Testing Navigation 🧭 In Jetpack Compose](https://www.youtube.com/watch?v=ThVzTZVKXLY)
+* [Compose Testing Cheetsheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet)
